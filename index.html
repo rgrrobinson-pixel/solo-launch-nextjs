@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solo Launch | Your salon website, built free. Pay only if you love it.</title>
+<meta name="description" content="Solo Launch builds and looks after websites for home beauty salons on the Sunshine Coast. We build your site first, free. Keep it only if you love it. Changes by text or email.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F5EFE6'/%3E%3Cpath d='M18 54V28a14 14 0 0 1 28 0v26z' fill='%23AA3F26'/%3E%3Cpath d='M24 54V31l14-5v28z' fill='%237E2E1B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sand:#F5EFE6; --paper:#FFFBF5; --navy:#1B2340; --clay:#AA3F26; --clay-deep:#8E321D;
+    --sage:#3D6B5A; --mustard:#E8A33D; --muted:#4A5068; --line:#E3D9CB;
+    --display:"Fraunces", Georgia, serif; --body:"Inter", system-ui, -apple-system, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--sand);color:var(--navy);font-family:var(--body);font-size:1.1rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--clay)}
+  a:focus-visible,summary:focus-visible{outline:3px solid var(--mustard);outline-offset:3px;border-radius:6px}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:var(--display);font-weight:700;color:var(--navy);margin:0}
+  h1{font-size:clamp(2.6rem,5.4vw,4.4rem);line-height:1.04;letter-spacing:-.015em}
+  h1 span{color:var(--clay)}
+  h2{font-size:clamp(2rem,3.6vw,2.8rem);line-height:1.1;margin-bottom:18px;max-width:24ch}
+  h3{font-size:1.3rem;line-height:1.25;margin-bottom:6px}
+  p{margin:0}
+  .btn{display:inline-block;font-weight:700;font-size:1.05rem;text-decoration:none;color:#fff;background:var(--clay);padding:15px 26px;border-radius:6px;transition:background .2s}
+  .btn:hover{background:var(--clay-deep)}
+  .btn.small{padding:10px 18px;font-size:.98rem}
+  .btn.light{background:var(--paper);color:var(--navy)}
+  .btn.light:hover{background:#fff}
+
+  .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0}
+  .mark{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:1.45rem;color:var(--navy);text-decoration:none}
+  .mark svg{width:30px;height:34px;flex:none}
+
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:40px 0 80px}
+  .kicker{font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--sage);margin-bottom:16px}
+  .lede{font-size:1.22rem;color:var(--muted);max-width:36ch;margin:22px 0 30px}
+  .assure{margin-top:16px;font-size:.98rem;color:var(--muted)}
+
+  .phone{justify-self:center;width:min(100%,370px);background:var(--navy);border-radius:44px;padding:14px;box-shadow:12px 14px 0 rgba(27,35,64,.10)}
+  .screen{background:#fff;border-radius:32px;padding:22px 18px 26px;display:flex;flex-direction:column;gap:12px}
+  .who{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #EEE6DA;margin-bottom:6px}
+  .who b{font-family:var(--display);font-size:1rem}
+  .who small{display:block;color:var(--muted);font-size:.8rem;line-height:1.2}
+  .avatar{width:36px;height:36px;border-radius:50%;background:var(--clay);display:grid;place-items:center;color:#fff;font-weight:700;font-size:.85rem}
+  .msg{max-width:84%;padding:11px 14px;border-radius:18px;font-size:1rem;line-height:1.4;opacity:0;transform:translateY(10px);animation:in .5s ease forwards}
+  .msg.me{align-self:flex-end;background:#F7DCCF;border-bottom-right-radius:5px}
+  .msg.us{align-self:flex-start;background:#E4EDE8;border-bottom-left-radius:5px}
+  .ticks{list-style:none;margin:8px 0 0;padding:0;font-size:.95rem}
+  .ticks li{padding-left:24px;position:relative}
+  .ticks li::before{content:"";position:absolute;left:2px;top:.45em;width:12px;height:7px;border-left:2.5px solid var(--sage);border-bottom:2.5px solid var(--sage);transform:rotate(-45deg)}
+  .m1{animation-delay:.3s}.m2{animation-delay:1.3s}.m3{animation-delay:2.4s}.m4{animation-delay:3.5s}
+  @keyframes in{to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.msg{animation:none;opacity:1;transform:none}html{scroll-behavior:auto}}
+
+  section{padding:84px 0}
+  .intro{color:var(--muted);max-width:58ch;margin:0 0 44px}
+
+  .familiar{background:var(--navy);color:var(--sand)}
+  .familiar h2{color:var(--sand)}
+  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .quotes p{border:1.5px solid #3A4466;border-radius:14px;padding:24px;font-size:1.08rem}
+
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:38px 60px}
+  .grid2 div{border-top:3px solid var(--clay);padding-top:16px}
+  .grid2 div:nth-child(even){border-top-color:var(--sage)}
+  .grid2 p{color:var(--muted);max-width:48ch}
+  .paper{background:var(--paper)}
+
+  .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;counter-reset:s}
+  .steps li{counter-increment:s}
+  .steps li::before{content:counter(s);display:block;font-family:var(--display);font-size:2.6rem;line-height:1;color:var(--clay);margin-bottom:10px}
+  .steps p{color:var(--muted)}
+  .whyfree{margin-top:48px;background:#EFE3CF;border-radius:16px;padding:28px 32px;display:grid;grid-template-columns:1fr 2fr;gap:20px 40px;align-items:start}
+  .whyfree p{color:#3A3F55}
+
+  .charge{background:var(--sage);color:#fff}
+  .charge h2,.charge h3{color:#fff}
+  .charge .intro{color:#DCE8E1}
+  .charge ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+  .charge li p{color:#DCE8E1}
+
+  .story{display:grid;grid-template-columns:300px 1fr;gap:48px;align-items:center}
+  .story img{width:100%;max-width:300px;aspect-ratio:1/1;object-fit:cover;border-radius:50%;box-shadow:10px 12px 0 rgba(27,35,64,.10)}
+  .story p{max-width:60ch;margin-bottom:14px}
+  .sig{font-family:var(--display);font-size:1.25rem}
+  .proofs{margin-top:44px;display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .proof{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px}
+  .proof small{display:block;color:var(--muted);font-size:.9rem;margin-bottom:10px}
+  .proof p{color:var(--muted);margin-bottom:12px}
+  .proof a{font-weight:700}
+
+  .faq{max-width:780px}
+  details{border-bottom:1px solid var(--line);padding:20px 0}
+  summary{cursor:pointer;font-family:var(--display);font-weight:700;font-size:1.2rem;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--clay);transition:transform .2s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{margin-top:12px;color:var(--muted);max-width:62ch}
+
+  .cta{text-align:center;background:var(--clay);color:#fff}
+  .cta h2{color:#fff;margin:0 auto 14px}
+  .cta p{margin:0 auto 30px;max-width:50ch;color:#FBE7DF}
+  .cta .fine{margin-top:18px;font-size:.95rem}
+  .cta .fine a{color:#fff}
+
+  footer{background:var(--navy);color:#C9CDDA;padding:34px 0;font-size:.95rem}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  footer a{color:#fff}
+
+  @media (max-width:900px){
+    .hero,.story{grid-template-columns:1fr;gap:40px}
+    .story img{max-width:220px;justify-self:center}
+    .quotes,.grid2,.steps,.charge ul,.proofs{grid-template-columns:1fr;gap:28px}
+    .whyfree{grid-template-columns:1fr}
+    section{padding:60px 0}
+    .top .btn.small{padding:9px 14px;font-size:.9rem}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="#top" aria-label="Solo Launch home">
+      <svg viewBox="0 0 30 34" aria-hidden="true"><path d="M2 34V15a13 13 0 0 1 26 0v19z" fill="#AA3F26"/><path d="M8 34V17.5l14-4.5v21z" fill="#7E2E1B"/><circle cx="18.5" cy="24" r="1.4" fill="#F5EFE6"/></svg>
+      Solo Launch
+    </a>
+    <a class="btn small" href="#trial">Get your free trial site</a>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <p class="kicker">For home beauty salons · Sunshine Coast</p>
+        <h1>Your salon website, built free. <span>Pay only if you love it.</span></h1>
+        <p class="lede">We build your new website first, on a trial address you can show your clients. Love it? Keep it. If not, walk away and owe nothing. After that, changes are just a text away.</p>
+        <a class="btn" href="#trial">Get your free trial site</a>
+        <p class="assure">No card needed · No lock-in · Everything set up in your name</p>
+      </div>
+
+      <div class="phone" role="img" aria-label="Example text conversation: the salon owner asks to add lash lifts at 85 dollars and post about it, and Solo Launch replies that the website, Facebook, Instagram and Google listing are all updated.">
+        <div class="screen" aria-hidden="true">
+          <div class="who"><span class="avatar">SL</span><span><b>Solo Launch</b><small>Your website team</small></span></div>
+          <div class="msg me m1">Hi! I'm doing lash lifts now, $85. Can you add it and put something up?</div>
+          <div class="msg us m2">Lovely. Here's the post for Facebook and Instagram. Happy for it to go out?</div>
+          <div class="msg me m3">Perfect, go for it 😊</div>
+          <div class="msg us m4">All done:
+            <ul class="ticks">
+              <li>Price list on your website</li>
+              <li>Facebook and Instagram post</li>
+              <li>Google listing services</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<section class="familiar">
+  <div class="wrap">
+    <h2>Sound familiar?</h2>
+    <div class="quotes">
+      <p>“I tried WordPress and gave up. Every update breaks something.”</p>
+      <p>“My website is years old and I'm embarrassed to send clients to it.”</p>
+      <p>“I'd rather be doing facials than fighting with a website.”</p>
+    </div>
+  </div>
+</section>
+
+<section class="paper">
+  <div class="wrap">
+    <h2>Everything your clients see, kept up to date.</h2>
+    <p class="intro">Most home salons have a website nobody's touched in two years and a Facebook page that goes quiet when you're busy. We keep it all current, so new clients find you and like what they see.</p>
+    <div class="grid2">
+      <div><h3>Your website</h3><p>Your treatments, prices, photos and a “Book now” button linked to your booking system. Easy to read on a phone.</p></div>
+      <div><h3>Gift vouchers sold online</h3><p>Clients buy a voucher on your site and it's emailed to them, ready to give. Perfect for Christmas and Mother's Day.</p></div>
+      <div><h3>Facebook, Instagram and Google</h3><p>Posts written in your voice, and your Google listing kept right, which is where most local clients search first. You approve every post.</p></div>
+      <div><h3>A matching look</h3><p>Colours, fonts and a simple logo, plus flyers, social posts and voucher designs whenever you need them. Bring your own photos or pictures you've made with ChatGPT, and we'll make them fit.</p></div>
+      <div><h3>Changes by text or email</h3><p>New prices, holiday hours, a special offer? Send a message and we'll update it for you.</p></div>
+      <div><h3>A simple bookkeeping guide</h3><p>A step-by-step guide to keeping your books in order with Xero, so BAS time isn't a scramble. We show you how; you stay in control.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>How the free trial works</h2>
+    <p class="intro">No courses, no software to learn, no long meetings.</p>
+    <ol class="steps">
+      <li><h3>Tell us about your salon</h3><p>A short chat about your treatments, prices and style. Send a few photos.</p></li>
+      <li><h3>We build your trial site</h3><p>You get a finished website on a temporary address. Click around, show friends, ask for changes.</p></li>
+      <li><h3>Love it? Go live.</h3><p>We move it to your own web address. Not for you? Walk away. No charge, no hard feelings.</p></li>
+    </ol>
+    <div class="whyfree">
+      <h3>Why is the trial free?</h3>
+      <p>Because once salon owners see their new site, most want to keep it. If you don't, it has cost you nothing. That's the whole catch. If you keep it, we agree a fixed monthly price with you first, so there are no surprises.</p>
+    </div>
+  </div>
+</section>
+
+<section class="charge">
+  <div class="wrap">
+    <h2>It's your business. You stay in charge.</h2>
+    <p class="intro">We do the work. You keep ownership and the final say.</p>
+    <ul>
+      <li><h3>In your name</h3><p>Your website address, Facebook page and Google listing are set up in your name, not ours. If you ever leave, they stay with you.</p></li>
+      <li><h3>Nothing posts without you</h3><p>You see every post before it goes out, so nothing appears that you wouldn't say.</p></li>
+      <li><h3>Real people</h3><p>We use AI to do the work quickly, but you deal with real people who know your business.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="paper">
+  <div class="wrap">
+    <div class="story">
+      <img src="/roger.jpg" alt="Roger Robinson, founder of Solo Launch" width="300" height="300">
+      <div>
+        <h2>Why I started Solo Launch</h2>
+        <p>I spent 30 years running travel agencies in the UK and Australia, so I know how much a good website matters, and how painful they can be to build and keep up to date.</p>
+        <p>When our driver in Sri Lanka, Adhi, needed a website for his tour business, I built him one. Then I rebuilt my partner Jane's site for her home beauty salon, Sunshine Beauty Therapy, here on the Sunshine Coast. Jane knows how little time there is between clients for marketing. Both sites were simple, looked great and were easy to change. That's when I realised other small businesses needed the same thing.</p>
+        <p class="sig">Roger Robinson, Sunshine Coast</p>
+      </div>
+    </div>
+    <div class="proofs">
+      <div class="proof">
+        <h3>Sunshine Beauty Therapy</h3>
+        <small>Home beauty salon · Sunshine Coast</small>
+        <p>Jane's new site, with online gift vouchers and her Juniper Organic Skincare guide.</p>
+        <p style="margin:0;font-weight:700;color:var(--clay)">New site launching in January</p>
+      </div>
+      <div class="proof">
+        <h3>Ceylon Adhi Tours</h3>
+        <small>Driver and tour guide · Sri Lanka</small>
+        <p>A small, owner-run tour business. We built and look after its website.</p>
+        <a href="https://ceylonadhitours.com" target="_blank" rel="noopener">Visit ceylonadhitours.com</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap faq">
+    <h2>Questions salon owners ask</h2>
+    <details>
+      <summary>What does it cost?</summary>
+      <p>Nothing during your trial. If you decide to keep your site, we agree a fixed monthly price with you before anything goes live, so you know exactly where you stand.</p>
+    </details>
+    <details>
+      <summary>Do I need to be good with computers?</summary>
+      <p>No. If you can send a text message, you can use Solo Launch. We do the technical side.</p>
+    </details>
+    <details>
+      <summary>I already have a website. Can you replace it?</summary>
+      <p>Yes. We build the new one first, then switch over when you're happy. You never go without a website.</p>
+    </details>
+    <details>
+      <summary>Who owns the website and my pages?</summary>
+      <p>You do. Your web address and accounts are set up in your name, so you're always in control.</p>
+    </details>
+    <details>
+      <summary>Do you only work with beauty salons?</summary>
+      <p>We started with home beauty salons because that's what we know best. If you run another kind of small business from home, get in touch anyway.</p>
+    </details>
+    <details>
+      <summary>What happens to my details?</summary>
+      <p>We use them only to talk to you about your website. We never sell or share them.</p>
+    </details>
+  </div>
+</section>
+
+<section class="cta" id="trial">
+  <div class="wrap">
+    <h2>See your new website before you pay a cent.</h2>
+    <p>Send us a quick email with your salon's name and where you're based, and we'll be in touch personally to get your free trial site started.</p>
+    <a class="btn light" href="mailto:hello@sololaunch.com.au?subject=Free%20trial%20website%20for%20my%20salon&amp;body=Hi%20Roger%20and%20Jane%2C%0A%0AI'd%20like%20a%20free%20trial%20website.%0A%0AMy%20name%3A%0AMy%20salon%3A%0AWhere%20I'm%20based%3A%0ABest%20number%20to%20call%20(optional)%3A%0AMy%20current%20website%20(if%20any)%3A%0A">Get your free trial site</a>
+    <p class="fine">Or email <a href="mailto:hello@sololaunch.com.au">hello@sololaunch.com.au</a> · We never sell or share your details.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Solo Launch · Roger Robinson · Sunshine Coast, Queensland</span>
+    <span>ABN 49 867 128 352 · <a href="mailto:hello@sololaunch.com.au">hello@sololaunch.com.au</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
